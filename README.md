@@ -185,6 +185,12 @@ curl http://localhost:8080/api/jobs/<jobId>/download
 
 The response contains a presigned `url` and the MinIO object `fileName`.
 
+## Simulated ad service
+
+The standalone [`ad-server/`](./ad-server/) Spring Boot project simulates a third-party ad provider. It serves rotating sample campaigns, receives impression and click events, and reports in-memory stats. It needs no account or API key and does not produce revenue.
+
+With Docker Compose, the ad service starts with the stack and is available at `http://localhost:8090`. The application API calls it server-to-server; the browser continues to call only the application API. For local development without Docker, start the service in one terminal with `cd ad-server && mvn spring-boot:run`, then run the main API and frontend as usual. The main API's `AD_SERVER_BASE_URL` defaults to `http://localhost:8090` and should be set to `http://ad-server:8090` inside Docker.
+
 ## Quick debugging
 
 ### Check container health and logs

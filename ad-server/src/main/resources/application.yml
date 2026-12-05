@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: simulated-ad-server
+
+server:
+  port: ${SERVER_PORT:8090}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import AdSlot from './AdSlot.jsx'
+import { API_BASE_URL } from './api.js'
 import './App.css'
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8082'
 
 function App() {
   const [mode, setMode] = useState('pdf')
@@ -310,6 +310,8 @@ function App() {
             Open generated {isPdfMode ? 'PDF' : 'barcode image'} in a new tab
           </a>
         )}
+
+        <AdSlot />
       </section>
     </main>
   )

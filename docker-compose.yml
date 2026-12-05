@@ -63,6 +63,7 @@ services:
       - postgres
       - kafka
       - minio
+      - ad-server
     ports:
       - "8080:8080"
     environment:
@@ -76,6 +77,13 @@ services:
       MINIO_ACCESS_KEY: minioadmin
       MINIO_SECRET_KEY: minioadmin
       MINIO_BUCKET: pdf-bucket
+      AD_SERVER_BASE_URL: http://ad-server:8090
+
+  ad-server:
+    build: ./ad-server
+    container_name: saas-ad-server
+    ports:
+      - "8090:8090"
 
   txttopdf:
     build: ./txttopdf
